@@ -1,12 +1,550 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>Front Porch Demos</title>
-<style>body{background:#000;color:#fff;font-family:-apple-system,sans-serif;padding:40px;max-width:600px;margin:0 auto}
-a{color:#0071e3;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:28px}li{padding:8px 0}</style></head>
-<body><h1>Front Porch — Demo Sites</h1><p style="color:#a1a1a6">AI-generated websites for Saratoga Springs, NY businesses</p>
-<ul>
-<li><a href="hair-creations.html">Hair Creations — Salon</a></li>
-<li><a href="triangle-diner.html">Triangle Diner — Restaurant</a></li>
-<li><a href="disbrow-s-auto-repair.html">Disbrow's Auto Repair</a></li>
-<li><a href="bakery-suzanne.html">Bakery Suzanne</a></li>
-<li><a href="jeff-guldan-plumbing.html">Jeff Guldan Plumbing</a></li>
-</ul></body></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Porch - AI-Powered Digital Storefront Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            color: #a1a1a6;
+            line-height: 1.6;
+            font-size: 17px;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .glow {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(20px);
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            line-height: 0.9;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        h3 {
+            font-size: clamp(24px, 3vw, 36px);
+            margin-bottom: 16px;
+        }
+
+        .btn-primary {
+            background: #0071e3;
+            color: #ffffff;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 16px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero .glow {
+            width: 800px;
+            height: 800px;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 48px;
+            color: #d1d1d6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .feature-card {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-card:nth-child(1) {
+            grid-row: span 2;
+        }
+
+        .feature-card:nth-child(2) {
+            grid-column: span 2;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: #0071e3;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 60px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .pricing-card {
+            text-align: center;
+        }
+
+        .price {
+            font-size: 48px;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .demo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .demo-card {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+        }
+
+        .demo-card:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(0, 113, 227, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .faq-item h4 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 48px auto 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 16px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0071e3;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        input[type="email"] {
+            grid-column: span 2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 48px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: #0071e3;
+            text-decoration: none;
+        }
+
+        .highlight {
+            color: #0071e3;
+        }
+
+        .included-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .included-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .included-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0071e3;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 16px;
+                display: block;
+            }
+            
+            .pricing-comparison {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            input[type="email"] {
+                grid-column: span 1;
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="glow"></div>
+        <div class="container">
+            <h1>Your business deserves a front porch.</h1>
+            <p class="hero-subtitle">Every business needs a beautiful digital storefront. We build stunning websites, AI phone answering, and social media management—all in one.</p>
+            <a href="#demo" class="btn-primary">See What We Can Build For You</a>
+            <a href="#gallery" class="btn-secondary">View Demo Sites</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section>
+        <div class="container">
+            <div class="glass-card">
+                <h2>Here's the problem.</h2>
+                <p style="font-size: 20px; color: #d1d1d6; margin-bottom: 24px;">Most local businesses have terrible websites. Or no website at all.</p>
+                <p>Your customers search online first. They check your website, read reviews, and decide if you're worth visiting—all before they step foot in your door. If you look bad online, you lose before they even give you a chance.</p>
+                <p style="margin-top: 24px;">That's not fair. Your business is amazing. Your online presence should be too.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get Section -->
+    <section>
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 24px;">What you get</h2>
+            <p style="text-align: center; font-size: 20px; color: #d1d1d6; margin-bottom: 48px;">Everything your business needs to dominate online.</p>
+            
+            <div class="features-grid">
+                <div class="glass-card feature-card">
+                    <h3>Stunning Website</h3>
+                    <p>A gorgeous, modern website that looks like you spent $10,000. Mobile-perfect, lightning-fast, and designed to convert visitors into customers.</p>
+                </div>
+                
+                <div class="glass-card feature-card">
+                    <h3>AI Phone Answering</h3>
+                    <p>Never miss a call again. Our AI answers 24/7 with a natural voice, handles FAQs, and books appointments directly into your calendar.</p>
+                </div>
+                
+                <div class="glass-card feature-card">
+                    <h3>Online Booking</h3>
+                    <p>Let customers book appointments directly from your website. Automatic reminders, calendar sync, and no more phone tag.</p>
+                </div>
+                
+                <div class="glass-card feature-card">
+                    <h3>Social Media Autopilot</h3>
+                    <p>Daily posts to Instagram, Facebook, and Google My Business. All automated, all professional, all designed to grow your audience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section>
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 24px;">How it works</h2>
+            <p style="text-align: center; font-size: 20px; color: #d1d1d6; margin-bottom: 48px;">Three simple steps. No headaches.</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>We build your site</h3>
+                    <p>Give us your business details and we'll create a stunning website demo. Free, no obligation, takes us about an hour.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>You say "yes"</h3>
+                    <p>Love what you see? We go live in 24 hours. Domain, hosting, everything handled. Just say the word.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Sit back & relax</h3>
+                    <p>We handle everything. Calls, bookings, social posts, updates. You focus on what you do best—running your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section>
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 24px;">One plan. Everything included.</h2>
+            <div class="pricing-comparison">
+                <div class="glass-card pricing-card">
+                    <h3 style="color: #a1a1a6;">The old way</h3>
+                    <ul class="included-list" style="text-align: left; color: #a1a1a6;">
+                        <li>Web designer: $5,000+</li>
+                        <li>Social media manager: $1,500/mo</li>
+                        <li>Phone answering service: $200/mo</li>
+                        <li>Booking system: $50/mo</li>
+                    </ul>
+                    <div class="price" style="color: #a1a1a6;">$1,750<span style="font-size: 24px;">/mo</span></div>
+                </div>
+                
+                <div class="glass-card pricing-card">
+                    <h3 style="color: #ffffff;">Front Porch</h3>
+                    <ul class="included-list" style="text-align: left;">
+                        <li>Stunning website</li>
+                        <li>AI phone answering (24/7)</li>
+                        <li>Online booking system</li>
+                        <li>Social media autopilot</li>
+                        <li>Hosting & maintenance</li>
+                        <li>Updates & changes</li>
+                    </ul>
+                    <div class="price">$297<span style="font-size: 24px;">/mo</span></div>
+                    <p style="margin-top: 16px; color: #d1d1d6;">No contracts. Cancel anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 24px;">See what we've built</h2>
+            <p style="text-align: center; font-size: 20px; color: #d1d1d6; margin-bottom: 48px;">Real websites for real businesses.</p>
+            
+            <div class="demo-gallery">
+                <div class="demo-card">Hair Creations</div>
+                <div class="demo-card">Triangle Diner</div>
+                <div class="demo-card">Disbrow Auto Repair</div>
+                <div class="demo-card">Bakery Suzanne</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 48px;">Questions? We've got answers.</h2>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How long to go live?</h4>
+                    <p>24 hours. We're not kidding. Once you approve the demo, we flip the switch and you're live.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Do I need to do anything?</h4>
+                    <p>Nope. We handle everything. Domain, hosting, content, design, maintenance. You just run your business.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Can I keep my phone number?</h4>
+                    <p>Absolutely. We forward calls to your existing number. Customers call the same number they always have.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>What if I want to cancel?</h4>
+                    <p>Cancel anytime, no penalty. We're confident you'll love it, but we're not going to trap you.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>Do you write the social posts?</h4>
+                    <p>Yes. Our AI generates relevant, engaging posts daily. Industry-specific content that actually makes sense.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h4>What about changes and updates?</h4>
+                    <p>All included. New photos, menu changes, updated hours—just send us a message and we'll handle it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section id="demo">
+        <div class="container">
+            <div class="glass-card" style="text-align: center;">
+                <h2>Ready to see what your business could look like?</h2>
+                <p style="font-size: 20px; color: #d1d1d6; margin-bottom: 32px;">We'll build you a free demo. No obligation. Takes us about an hour.</p>
+                
+                <div class="form-container">
+                    <div class="form-grid">
+                        <input type="text" placeholder="Business Name" required>
+                        <input type="tel" placeholder="Phone Number" required>
+                        <input type="email" placeholder="Email Address" required>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; font-size: 18px;">Build My Free Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Front Porch by Atlas Systems AI</p>
+            <p><a href="mailto:atlas@run-atlas.com">atlas@run-atlas.com</a> | <a href="https://run-atlas.com">run-atlas.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>
